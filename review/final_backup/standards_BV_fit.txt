@@ -1,0 +1,47 @@
+SA92 Landolt 标准星 B/V 联合表 —— 拟合元信息
+生成时间: 2026-12-04T22:25:59
+数据来源: standards_B.csv + standards_V.csv (阶段四存档, 未重新测光)
+星表: dsh\landolt2009_sa92_cache.csv (41 颗)
+图像: dsh\stacked_B.fits / dsh\stacked_V.fits
+孔径: B r=16.70px (FWHM 10.51px), V r=8.19px (FWHM 10.24px)
+
+模型 (与 sa92_pick_best10.py 相同):
+  B - V = z_bv + c_bv * (b_inst - v_inst)
+  z_bv = 0.3141   c_bv = 0.7939   RMS = 0.0834
+  V = v_inst + z_v + c_v * (B - V)
+  z_v  = 20.8951   c_v = -0.0256   RMS = 0.0260
+  B = V + (B - V)
+
+拟合样本: 双波段合格 13 颗 (未饱和, SNR_B/V >= 15)
+样本残差 RMS: B = 0.1622 mag, V = 0.0261 mag, B-V = 0.0834 mag
+
+状态统计:
+  used_in_fit: 13
+  out_of_B_field: 10
+  low_snr: 8
+  missing_B: 5
+  missing_both: 4
+  saturated: 1
+
+status 取值说明:
+  used_in_fit  : 双波段均未饱和且 SNR>=min_snr，进入本次联合色项拟合
+  clipped      : 双波段合格但被拟合的 3σ 剪切剔除
+  low_snr      : 至少一个波段 SNR 低于门限
+  saturated    : 至少一个波段饱和（或落在饱和/坏像元掩膜上）
+  recovered    : 阶段四检测列表漏掉，本次用放宽形状判据的检测补测（不计入拟合）
+  missing_B    : 在 B 视场内但 B 波段未匹配到（原因看 peak_sky_snr_B）
+  missing_V    : 在 V 视场内但 V 波段未匹配到（原因看 peak_sky_snr_V）
+  missing_both : 两个视场内都没有匹配到
+  out_of_field : 两个视场外
+  out_of_B_field / out_of_V_field : 只在一个视场内
+
+说明:
+  * 单波段零点见 standards_B.csv / standards_V.csv (B 21.1746, V 20.9322),
+    本表的 B_std/V_std 来自联合色项模型, 两者不可混用。
+  * 本表样本 = 阶段四 (3.5σ 检测列表) 的双波段合格星; sa92_pick_best10.py 用 5σ 检测列表,
+    其联合系数为 z_bv=0.3187, c_bv=0.8246, z_v=20.9402, c_v=0.0192 (RMS_V=0.0239),
+    与本表的 z_v 相差 0.011 mag, 源于样本成员略有不同, 不影响 0.05 mag 量级的结论。
+  * recovered 行是用放宽 DAO 形状判据补测的星, 只用于补全表格, 未参与本次拟合;
+    若要让它们参与定标, 应回到阶段四重跑并放宽检测判据。
+  * peak_sky_snr_* 是在星表位置 11x11 像元内的峰值信噪比, 用来判断
+    missing_* 的星究竟是"视场内太暗"还是"被形状判据剔除"。

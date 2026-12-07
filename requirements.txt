@@ -1,0 +1,15 @@
+# SA92 测光流水线依赖（在 Python 3.11 下验证）
+# 数值/天文基础
+numpy>=2.0
+astropy>=6.0
+pandas>=2.0
+matplotlib>=3.8
+photutils>=1.12
+Pillow>=10.0
+astroalign>=2.5
+astroquery>=0.4.7
+scikit-image>=0.22
+
+# 仅 review/ 下的报告与幻灯片生成脚本需要
+python-docx>=1.1
+python-pptx>=0.6.23

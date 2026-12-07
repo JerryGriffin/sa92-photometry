@@ -1,0 +1,43 @@
+# ---- 原始与中间观测数据（体积过大，不入库）----
+liang/
+ping/B/
+ping/V/
+ping/*.fits
+Asiair/
+Asiair_*/
+*.fit
+*.fits
+*.jpg
+*.jpeg
+
+# ---- 运行产物 ----
+dsh/*.csv
+dsh/*.png
+dsh/*.log
+dsh/*.fits
+dsh_fit/*.csv
+dsh_fit/*.png
+dsh_fit/*.fits
+dsh_fit/*.json
+dsh_fit/*.pdf
+dsh_fit/*.docx
+dsh_fit/*.pptx
+dsh_fit/*.log
+sa92_output/
+review/chk*/
+review/newrun*/
+review/baseline/
+review/final_backup/
+review/errA*/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+_tools/
+
+# ---- 系统杂项 ----
+.DS_Store
+Thumbs.db
+desktop.ini

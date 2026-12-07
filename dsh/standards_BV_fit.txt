@@ -1,0 +1,57 @@
+SA92 Landolt 标准星 B/V 联合表 —— 拟合元信息
+生成时间: 2026-12-05T12:40:18
+数据来源: standards_B.csv + standards_V.csv (阶段四存档, 未重新测光)
+星表: dsh\landolt2009_sa92_cache.csv (41 颗)
+图像: dsh\stacked_B.fits / dsh\stacked_V.fits
+孔径规则: fwhm (r = 2.5×FWHM)
+孔径: B r=25.88px (FWHM 10.35px), V r=24.49px (FWHM 9.80px)
+
+模型 (fit_color_transform 加权最小二乘 + 3σ 单调剪切, 与 sa92_pick_best10.py 相同):
+  B - V = f(b_inst - v_inst)   [auto: 二次项显著(>=3σ)才用二次]
+  色项模型(linear, 中心 0.424): z=+0.6651±0.0250, c1=+0.8387±0.1191 | RMS=0.0815 | 样本 13/13
+    残差 vs 颜色斜率 = -0.0054 ± 0.1134（无显著斜率，线性足够）
+  V = v_inst + g(B - V)        [线性]
+  色项模型(linear, 中心 0.660): z=+20.9027±0.0082, c1=-0.0332±0.0422 | RMS=0.0284 | 样本 13/13
+    残差 vs 颜色斜率 = -0.0031 ± 0.0433（无显著斜率，线性足够）
+  B = V + (B - V)
+误差传播: propagate_bv_errors (二次色项导数、c_v·σ_BV、B/V 共享 m_inst_V 的相关项均已计入)
+星表误差: e_B/e_V 列优先, 缺列时用默认 0.03 mag
+
+拟合样本: 双波段合格 13 颗 (未饱和, SNR_B/V >= 15, 非 blended)
+  色项模型实际入拟合 13 颗 (3σ 剪切 0 颗); V 模型实际入拟合 13 颗 (剪切 0 颗)
+  表中 status=clipped: 0 颗
+样本残差 RMS: B = 0.0925 mag, V = 0.0276 mag, B-V = 0.0815 mag
+B 残差 3σ 剪切后 RMS = 0.0925 mag (σ_rob = 0.0925); outlier_B 标记 4 颗
+
+状态统计:
+  used_in_fit: 13
+  out_of_B_field: 10
+  low_snr: 9
+  missing_B: 5
+  missing_both: 4
+
+status 取值说明:
+  used_in_fit  : 双波段均未饱和、SNR>=min_snr 且未被混合/剪切，进入本次联合色项拟合
+  clipped      : 双波段合格但被色项拟合的 3σ 剪切剔除（见 fit_clipped 列）
+  low_snr      : 至少一个波段 SNR 低于门限
+  saturated    : 至少一个波段饱和（或落在饱和/坏像元掩膜上）
+  blended      : standards_*.csv 标记为混合星（孔径内有邻星），已从拟合剔除
+  recovered    : 阶段四检测列表漏掉，本次用放宽形状判据的检测补测（不计入拟合）
+  missing_B    : 在 B 视场内但 B 波段未匹配到（原因看 peak_sky_snr_B）
+  missing_V    : 在 V 视场内但 V 波段未匹配到（原因看 peak_sky_snr_V）
+  missing_both : 两个视场内都没有匹配到
+  no_catalog_mag : 双波段都匹配上，但星表缺少 B 或 V 星等，无法参与拟合
+  out_of_field : 两个视场外
+  out_of_B_field / out_of_V_field : 只在一个视场内
+
+说明:
+  * 单波段零点见 standards_B.csv / standards_V.csv（各自的 Z 与 RMS 在那里），
+    本表的 B_std/V_std 来自联合色项模型, 两者不可混用。
+  * 本表样本 = 阶段四 (3.5σ 检测列表) 的双波段合格星; sa92_pick_best10.py 用 5σ 检测列表,
+    样本成员略有不同, 联合系数可相差 ~0.01–0.02，属正常范围。
+  * status=clipped 是色项拟合(对 B-V / V)的 3σ 剪切; outlier_B 是 B 残差单独做的
+    3σ 稳健剪切, 两者口径不同, 不要混用。
+  * recovered 行是用放宽 DAO 形状判据补测的星, 只用于补全表格, 未参与本次拟合;
+    若要让它们参与定标, 应回到阶段四重跑并放宽检测判据。
+  * peak_sky_snr_* 是在星表位置 11x11 像元内的峰值信噪比, 用来判断
+    missing_* 的星究竟是"视场内太暗"还是"被形状判据剔除"。
